@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MSBuild Debug x86",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", "build.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Run game",
+      "type": "process",
+      "command": "${workspaceFolder}\\Debug\\SimpleBounceGame.exe",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "MSBuild Debug x86",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
